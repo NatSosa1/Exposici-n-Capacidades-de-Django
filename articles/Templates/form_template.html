@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Formulario Artículo</title>
+</head>
+
+<body>
+
+    <h1>
+        {% if form.instance.pk %}
+        Editar Artículo
+        {% else %}
+        Crear Artículo
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            {% if form.instance.pk %}
+            Actualizar
+            {% else %}
+            Guardar
+            {% endif %}
+        </button>
+    </form>
+
+    <br>
+    <a href="{% url 'all_articles' %}">Volver a la lista</a>
+
+</body>
+
+</html>

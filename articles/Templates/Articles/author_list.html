@@ -1,0 +1,11 @@
+<h1>Autores</h1>
+<a href="{% url 'create_author' %}">Crear nuevo autor</a>
+<ul>
+    {% for author in authors %}
+    <li>
+        {{ author.name }}
+        [<a href="{% url 'edit_author' author.id %}">Editar</a>]
+        [<a href="{% url 'delete_author' author.id %}">Eliminar</a>]
+    </li>
+    {% endfor %}
+</ul>

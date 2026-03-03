@@ -1,0 +1,9 @@
+{% block content %}
+<h2>Articles</h2>
+<ul>
+    {% for article in articles_list %}
+    <li>{{ article.name }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
